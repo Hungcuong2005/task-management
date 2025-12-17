@@ -1,19 +1,23 @@
 const express = require("express");
 const bodyParser = require("body-parser");
+const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const database = require("./config/database")
-
 require("dotenv").config();
+
+const routesApiVer1 = require("./api/v1/routes/index.route");
 
 const app = express();
 const port = process.env.PORT;
+
 database.connect();
 
+app.use(cookieParser());
 app.use(bodyParser.json());
+app.use(cors())
 
-const taskRoute = require("./api/v1/routes/task.route");
 
-app.use("/api/v1/task", taskRoute);
-
+routesApiVer1(app);
 
 
 app.listen(port, () => {
